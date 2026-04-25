@@ -1,17 +1,21 @@
 from playwright.sync_api import Page, expect
 
 
-# TESTS
-def test_login_with_invalid_creds(page: Page):
-    open_home_page(page)
+def login_with_invalid_creds(page: Page):
+    page.goto("https://testomat.io/")
+
     expect(page.locator("[href*='sign_in'].login-item")).to_be_visible()
+
     page.get_by_text("Log in", exact=True).click()
 
-    # page.get_by_role("textbox", name="name@email.com")
-    login_user(page, "pavitskaya0@gmail.com", "rH8ndN4ge7dgV2_invalid")
+    #page.get_by_role("textbox", name="name@email.com")
+    page.locator("#content-desktop #user_email").fill("pavitskaya0@gmail.com")
+    page.locator("#content-desktop #user_password").fill("pavitskaya0")
+    page.get_by_role("button", name="Sign in").click()
 
     expect(page.locator("#content-desktop").get_by_text("Invalid Email or password.")).to_be_visible()
     expect(page.locator("#content-desktop .common-flash-info")).to_have_text("Invalid email or password.")
+<<<<<<< HEAD
 
 
 def test_login_success(page: Page):
@@ -74,3 +78,5 @@ def login_user(page: Page, email: str, password: str):
     page.locator("#content-desktop #user_email").fill(email)
     page.locator("#content-desktop #user_password").fill(password)
     page.get_by_role("button", name="Sign in").click()
+=======
+>>>>>>> parent of 425c8e4 (lesson_2 first test with kiss, dry, yangi principles)
