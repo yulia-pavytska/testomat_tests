@@ -16,14 +16,14 @@ def test_login_with_invalid_creds(page: Page):
 
 def test_login_success(page: Page):
     page.goto("https://app.testomat.io/users/sign_in")
-    login_user(page, "pavitskaya0@gmail.com", "rH8ndN4ge7dgV2")
+    login_user(page, "pavitskaya0@gmail.com", "test_pass")
 
     expect(page.get_by_role("searchbox", name="Search")).to_be_visible()
 
 
 def test_search_input_should_accept_text(page: Page):
     page.goto("https://app.testomat.io/users/sign_in")
-    login_user(page, "pavitskaya0@gmail.com", "rH8ndN4ge7dgV2")
+    login_user(page, "pavitskaya0@gmail.com", "test_pass")
 
     search_box = page.get_by_role("searchbox", name="Search")
     expect(search_box).to_be_visible()
@@ -34,7 +34,7 @@ def test_search_input_should_accept_text(page: Page):
 
 def test_search_project_in_company(page: Page):
     page.goto("https://app.testomat.io/users/sign_in")
-    login_user(page, "pavitskaya0@gmail.com", "rH8ndN4ge7dgV2")
+    login_user(page, "pavitskaya0@gmail.com", "test_pass")
 
     target_project = "python manufacture"
 
@@ -45,7 +45,7 @@ def test_search_project_in_company(page: Page):
 
 def test_should_be_possible_to_open_free_projects(page: Page):
     page.goto("https://app.testomat.io/projects/")
-    login_user(page, "pavitskaya0@gmail.com", "rH8ndN4ge7dgV2")
+    login_user(page, "pavitskaya0@gmail.com", "test_pass")
     change_company_id(page)
 
     target_project = "python manufacture"
