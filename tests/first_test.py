@@ -10,14 +10,14 @@ PASSWORD=os.getenv("PASSWORD")
 
 
 # TESTS
-def test_login_with_invalid_creds(page: Page):
+def test_login_with_invalid_creds(page: Page, configs: dict):
     open_home_page(page)
 
     expect(page.locator("[href*='sign_in'].login-item")).to_be_visible()
 
     page.get_by_text("Log in", exact=True).click()
 
-    login_user(page, EMAIL, "rH8ndN4ge7dgV2_invalid")
+    login_user(page, configs["email"], "rH8ndN4ge7dgV2_invalid")
     #page.get_by_role("textbox", name="name@email.com")
     page.locator("#content-desktop #user_email").fill("pavitskaya0@gmail.com")
     page.locator("#content-desktop #user_password").fill("pavitskaya0")
@@ -27,16 +27,16 @@ def test_login_with_invalid_creds(page: Page):
     expect(page.locator("#content-desktop .common-flash-info")).to_have_text("Invalid email or password.")
 
 
-def test_login_success(page: Page):
-    page.goto(LOGIN_URL)
-    login_user(page, EMAIL, PASSWORD)
+def test_login_success(page: Page, configs: dict):
+    page.goto(configs["login_url"])
+    login_user(page, configs["email"], configs["password"])
 
     expect(page.get_by_role("searchbox", name="Search")).to_be_visible()
 
 
-def test_search_input_should_accept_text(page: Page):
-    page.goto(LOGIN_URL)
-    login_user(page, EMAIL, PASSWORD)
+def test_search_input_should_accept_text(page: Page, configs: dict):
+    page.goto(configs["login_url"])
+    login_user(page, configs["email"], configs["password"])
 
     search_box = page.get_by_role("searchbox", name="Search")
     expect(search_box).to_be_visible()
@@ -45,10 +45,9 @@ def test_search_input_should_accept_text(page: Page):
     search_box.fill(search_text)
 
 
-def test_search_project_in_company(page: Page):
-    page.goto(LOGIN_URL)
-
-    login_user(page, EMAIL, PASSWORD)
+def test_search_project_in_company(page: Page, configs: dict):
+    page.goto(configs["login_url"])
+    login_user(page, configs["email"], configs["password"])
 
     target_project = "python manufacture"
 
@@ -57,9 +56,9 @@ def test_search_project_in_company(page: Page):
     expect(page.get_by_role("heading", name=target_project)).to_be_hidden()
 
 
-def test_should_be_possible_to_open_free_projects(page: Page):
-    page.goto(LOGIN_URL)
-    login_user(page, EMAIL, PASSWORD)
+def test_should_be_possible_to_open_free_projects(page: Page, configs: dict):
+    page.goto(configs["login_url"])
+    login_user(page, configs["email"], configs["password"])
     change_company_id(page)
 
     target_project = "python manufacture"
